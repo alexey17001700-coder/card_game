@@ -7,22 +7,42 @@
     <title>Карточная игра</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Roboto', sans-serif;
             background-color: #f0f0f0;
             text-align: center;
             margin-top: 50px;
         }
         .card {
-            width: 100px;
-            height: 150px;
+            width: 150px;
+            height: 220px;
             background-color: white;
-            border: 1px solid black;
+            border: 2px solid #333;
+            border-radius: 10px;
             display: inline-block;
             margin: 10px;
             padding: 10px;
             text-align: center;
             font-size: 24px;
-            line-height: 150px;
+            line-height: 220px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
         }
     </style>
 </head>
