@@ -1,0 +1,81 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточная игра</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .card {
+            width: 100px;
+            height: 150px;
+            background-color: white;
+            border: 1px solid black;
+            display: inline-block;
+            margin: 10px;
+            padding: 10px;
+            text-align: center;
+            font-size: 24px;
+            line-height: 150px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Карточная игра</h1>
+    <div id="game"></div>
+    <button onclick="startGame()">Начать игру</button>
+
+    <script>
+        const suits = ['черви', 'бубны', 'пики', 'трефы'];
+        const values = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'валет', 'дама', 'король', 'туз'];
+
+        function createDeck() {
+            let deck = [];
+            for (let suit of suits) {
+                for (let value of values) {
+                    deck.push({ suit, value });
+                }
+            }
+            return deck;
+        }
+
+        function shuffleDeck(deck) {
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+        }
+
+        function drawCard(deck) {
+            return deck.pop();
+        }
+
+        function startGame() {
+            const deck = createDeck();
+            shuffleDeck(deck);
+            const card1 = drawCard(deck);
+            const card2 = drawCard(deck);
+
+            const gameDiv = document.getElementById('game');
+            gameDiv.innerHTML = '';
+
+            const card1Div = document.createElement('div');
+            card1Div.className = 'card';
+            card1Div.textContent = `${card1.value} ${card1.suit}`;
+            gameDiv.appendChild(card1Div);
+
+            const card2Div = document.createElement('div');
+            card2Div.className = 'card';
+            card2Div.textContent = `${card2.value} ${card2.suit}`;
+            gameDiv.appendChild(card2Div);
+        }
+    </script>
+</body>
+</html>
+```
